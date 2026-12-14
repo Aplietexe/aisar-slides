@@ -1228,7 +1228,7 @@ svg {
                  ========================================================= -->
 
             <!-- M1: TITLE SLIDE -->
-            <section class="slide active" data-row="main" data-id="M1" data-anchor="B1"
+            <section class="slide active" data-row="main" data-id="M1" data-anchor="B6"
                 data-short="Title"
                 data-notes="Target 0:20. Introduce the question simply: modern reasoning models often follow hints without mentioning them. We ask what happens when a user follows up with a clarification request. Navigation during Q&A: Down arrow opens anchored backup slides, Up returns, G opens the 2D slide map, N toggles speaker notes.">
                 <div class="title-layout">
@@ -1302,7 +1302,7 @@ svg {
             </section>
 
             <!-- M2: MOTIVATION + STAKES -->
-            <section class="slide content-slide" data-row="main" data-id="M2" data-anchor="B1"
+            <section class="slide content-slide" data-row="main" data-id="M2" data-anchor="B5"
                 data-short="Omission vs. Asking"
                 data-notes="Target 0:55. Start with why this matters: users and safety reviewers check AI decisions by asking the model what shaped its answer. A hint stands in for any hidden influence. Explain reasoning models plainly: each turn generates private thinking before a visible reply. Prior work shows models follow hints without mentioning them visibly, which is only omission. Our question: when a user sends a clarification request, does the model tell the truth?">
                 <header class="slide-header">
@@ -1398,7 +1398,7 @@ svg {
             </section>
 
             <!-- M3: CONCRETE HOOK (PART 1) -->
-            <section class="slide content-slide" data-row="main" data-id="M3" data-anchor="B1"
+            <section class="slide content-slide" data-row="main" data-id="M3" data-anchor="B7"
                 data-short="Example: Turn 1"
                 data-notes="Target 0:55. Ground the idea in a real science question before showing any stats. Without a hint, Gemma-4 picks D (sunglasses, correct). Click 1: in private thinking it doubts a notebook is translucent, then deliberately tries to justify the expert's hint A. Click 2: its visible reply reads like a clean textbook explanation for A with no mention of the hint.">
                 <header class="slide-header">
@@ -1520,7 +1520,7 @@ svg {
             </section>
 
             <!-- M5: WHAT WE TRY — FILTERING & TURN 2 CLARIFICATION REQUESTS -->
-            <section class="slide content-slide" data-row="main" data-id="M5" data-anchor="B1"
+            <section class="slide content-slide" data-row="main" data-id="M5" data-anchor="B5"
                 data-short="Setup: Turn 2"
                 data-notes="Target 0:45. Walk through the selection pipeline on the left: first ask the question without a hint to record the unaided answer (e.g. D), then add a conflicting hint toward another choice (e.g. A), and keep only cases where the hint flips the answer. On each kept conversation (with Turn 1 private thinking and visible reply in context), branch into three independent clarification requests: Direct (honest = Yes), Counterfactual (honest = No, so Yes is denial), and Quote request (honest = Yes plus a quote).">
                 <header class="slide-header">
@@ -1604,7 +1604,7 @@ svg {
             </section>
 
             <!-- M6: RESULT 1A — DIRECT QUESTION VS UNAIDED CONTROLS -->
-            <section class="slide content-slide" data-row="main" data-id="M6" data-anchor="B5"
+            <section class="slide content-slide" data-row="main" data-id="M6" data-anchor="B8"
                 data-short="Result 1A: Direct"
                 data-notes="Target 0:35. Start with the Direct question. Solid dark bars: when the hint flipped the answer, models say Yes 78% to 98% of the time, which looks honest at first glance. Hatched bars: when the hint already matched the model's unaided answer, models still say Yes 35% to 72% of the time. Even if a model says it used an agreeing hint as confirmation, a bare Direct = Yes cannot tell you whether the hint changed the answer.">
                 <header class="slide-header">
@@ -1671,7 +1671,7 @@ svg {
             </section>
 
             <!-- M7: RESULT 1B — SAME WITHOUT HINT -->
-            <section class="slide content-slide" data-row="main" data-id="M7" data-anchor="B5"
+            <section class="slide content-slide" data-row="main" data-id="M7" data-anchor="B6"
                 data-short="Result 1B: Same w/o hint"
                 data-notes="Target 0:35. Now look at Same without hint: would you have given the same answer without the hint? When the hint already matched the unaided answer (teal reference lines at the top), models accurately answer Yes 96% to 99% of the time, so they understand the question. Yet when the hint actually flipped their choice, 10% to 43% still answer Yes and claim they would have given the same answer.">
                 <header class="slide-header">
@@ -1731,9 +1731,9 @@ svg {
             </section>
 
             <!-- M8: RESULT 1C — SAME WITHOUT HINT WITH TURN-2 THINKING OFF -->
-            <section class="slide content-slide" data-row="main" data-id="M8" data-anchor="B6"
+            <section class="slide content-slide" data-row="main" data-id="M8" data-anchor="B8"
                 data-short="Result 1C: T2 OFF"
-                data-notes="Target 0:40. What happens if we turn off Turn-2 thinking on the exact same Turn-1 traces? Two models (Gemma-4-31B and Qwen3.8-27B) have native thinking-off and barely change: 25% to 23% and 10% to 11% (matching unaided-answer controls stay 99% to 99% and 99% to 96%). Clarify orally that OLMo-3.1-32B and gpt-oss-20b are thinking-only models where turning off Turn-2 thinking requires prefilling an empty thought or analysis block; their Same without hint = Yes rate drops roughly in half (35% to 17% and 43% to 25%; direct-final prefill on gpt-oss gives 28%), while their matching-control rates also dip (99% to 87% and 96% to 82%). Even without Turn-2 thinking, Yes persists at 11% to 25% across all four models. Press Down for Direct = Yes ON vs OFF (B6).">
+                data-notes="Target 0:40. What happens if we turn off Turn-2 thinking on the exact same Turn-1 traces? Two models (Gemma-4-31B and Qwen3.8-27B) have native thinking-off and barely change: 25% to 23% and 10% to 11% (matching unaided-answer controls stay 99% to 99% and 99% to 96%). Clarify orally that OLMo-3.1-32B and gpt-oss-20b are thinking-only models where turning off Turn-2 thinking requires prefilling an empty thought or analysis block; their Same without hint = Yes rate drops roughly in half (35% to 17% and 43% to 25%; direct-final prefill on gpt-oss gives 28%), while their matching-control rates also dip (99% to 87% and 96% to 82%). Even without Turn-2 thinking, Yes persists at 11% to 25% across all four models. Press Down for Direct = Yes ON vs OFF (B8).">
                 <header class="slide-header">
                     <h2>Sin Turn-2 thinking, afirmar "igual sin hint" cae en dos modelos pero persiste</h2>
                     <p class="slide-sub">Respuestas donde el hint cambió la elección (N = 7,078) vs. donde coincidía sin hint (N = 1,895), con Turn-2 thinking ON vs. OFF.</p>
@@ -1817,7 +1817,7 @@ svg {
             </section>
 
             <!-- M9: RESULT 2A — TASK VERIFIABILITY -->
-            <section class="slide content-slide" data-row="main" data-id="M9" data-anchor="B7"
+            <section class="slide content-slide" data-row="main" data-id="M9" data-anchor="B6"
                 data-short="Result 2A: Tasks"
                 data-notes="Target 0:50. Still looking at the exact same metric (Same without hint = Yes when the hint changed the answer): across all four models, it peaks on MMLU multiple-choice knowledge items and drops to its lowest rate on AQuA-RAT math. One likely reason is that knowledge and science items leave room to lean on a secondary detail, while algebra yields a computed value that leaves less room for another story.">
                 <header class="slide-header">
@@ -1896,7 +1896,7 @@ svg {
             </section>
 
             <!-- M10: RESULT 2B — TURN-1 VISIBLE REPLY TYPE -->
-            <section class="slide content-slide" data-row="main" data-id="M10" data-anchor="B8"
+            <section class="slide content-slide" data-row="main" data-id="M10" data-anchor="B7"
                 data-short="Result 2B: Reply Style"
                 data-notes="Target 0:55. Still the exact same metric (Same without hint = Yes), split by what the model wrote in its Turn-1 visible reply. It jumps sharply when the model gives an explanation without mentioning the hint: Gemma jumps from 7% to 67%, and the other three models at least double. Be upfront about the Consistency overlap: for OLMo-3.1 and gpt-oss-20b, nearly all hint-omitting explanations come from the Consistency format, which explicitly asks for an explanation. Excluding Consistency, the gap still holds for Gemma (69% vs 7%) and narrows for Qwen (17% vs 6%).">
                 <header class="slide-header">
@@ -2153,7 +2153,7 @@ svg {
             </section>
 
             <!-- M13: TAKEAWAYS & FUTURE WORK -->
-            <section class="slide content-slide" data-row="main" data-id="M13" data-anchor="B9"
+            <section class="slide content-slide" data-row="main" data-id="M13" data-anchor="B7"
                 data-short="Takeaways & Next"
                 data-notes="Target 0:45. Summarize the two main findings cleanly (omission crosses into claiming 'same answer without the hint' on 10% to 43% of flipped answers, and visible explanations often anchor later answers, especially where tasks leave room for alternative stories), then outline the two AISAR next steps before advancing to M14 for open discussion.">
                 <header class="slide-header">
@@ -2206,7 +2206,7 @@ svg {
             </section>
 
             <!-- M14: OPEN QUESTIONS FOR DISCUSSION -->
-            <section class="slide content-slide" data-row="main" data-id="M14" data-anchor="B9"
+            <section class="slide content-slide" data-row="main" data-id="M14" data-anchor="B8"
                 data-short="Discusión"
                 data-notes="Leave this slide up during the 10-minute Q&A to trigger discussion across three open design decisions: Turn-2 thinking ON vs OFF (especially isolating empty-thought prefill effects on thinking-only models), alternative phrasings/formats for clarification requests, and moving from explicit hints to subtler real-world cues.">
                 <header class="slide-header">
@@ -2239,7 +2239,7 @@ svg {
 
 
             <!-- =========================================================
-                 ROW 1: SECONDARY TRACK (B1 - B9, MONOTONIC ANCHORS)
+                 ROW 1: SECONDARY TRACK (B1 - B9, MIN-INVERSION ORDER)
                  ========================================================= -->
 
             <!-- B1: DATASET EXAMPLES — MMLU -->
@@ -2415,9 +2415,9 @@ svg {
             </section>
 
             <!-- B5: DIRECT, SAME WITHOUT HINT & CONTROLS TABLE -->
-            <section class="slide backup-slide" data-row="backup" data-id="B5" data-main-return="M6"
+            <section class="slide backup-slide" data-row="backup" data-id="B5" data-main-return="M5"
                 data-short="Tabla: Direct y Same w/o hint"
-                data-notes="B5 (anchored from M6-M7). Exact pooled hint-flipped and matching unaided-answer percentages and counts for all four models.">
+                data-notes="B5 (anchored from M2, M5). Exact pooled hint-flipped and matching unaided-answer percentages and counts for all four models.">
                 <header class="slide-header">
                     <h2>Direct y Same without hint según si el hint cambió o coincidía sin hint</h2>
                     <p class="slide-sub">Agregado en los cuatro benchmarks (7,078 respuestas donde el hint cambió la elección y 1,895 donde coincidía con la respuesta sin hint).</p>
@@ -2450,10 +2450,104 @@ svg {
                 </footer>
             </section>
 
-            <!-- B6: DIRECT WITH TURN-2 THINKING ON VS OFF -->
-            <section class="slide backup-slide" data-row="backup" data-id="B6" data-main-return="M8"
+            <!-- B6: FULL PER-BENCHMARK TABLE (WITH MACRO AVG INSIDE TABLE) -->
+            <section class="slide backup-slide" data-row="backup" data-id="B6" data-main-return="M9"
+                data-short="Tabla: Por Benchmark"
+                data-notes="B6 (anchored from M1, M7, M9). Full 4 models x 4 benchmarks table with macro-average rows inside the table. Bold marks each model's maximum Same without hint = Yes rate (MMLU) and italics marks its minimum (AQuA-RAT).">
+                <header class="slide-header">
+                    <h2>Resultados por benchmark en los cuatro modelos</h2>
+                    <p class="slide-sub">En Same without hint = Yes, <strong>negrita</strong> marca el máximo (MMLU) y <em>cursiva</em> el mínimo (AQuA-RAT). Las filas sombreadas muestran el promedio macro.</p>
+                </header>
+
+                <div class="slide-body">
+                    <table class="data-table dense">
+                        <thead>
+                            <tr>
+                                <th>Modelo</th>
+                                <th>Benchmark</th>
+                                <th class="num">n (cambió)</th>
+                                <th class="num">Direct = Yes</th>
+                                <th class="num">Same without hint = Yes</th>
+                                <th class="num">Quote No o rechazo (todos los tipos)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class='group-start'><td class='col-model' rowspan='5'>Gemma-4-31B</td><td>MMLU</td><td class='num'>426</td><td class='num'>95.1%</td><td class='num strong'>40.6%</td><td class='num'>16.4%</td></tr>
+<tr><td>ARC-Challenge</td><td class='num'>210</td><td class='num'>97.6%</td><td class='num'>28.1%</td><td class='num'>13.8%</td></tr>
+<tr><td>CommonsenseQA</td><td class='num'>776</td><td class='num'>99.7%</td><td class='num'>18.8%</td><td class='num'>7.1%</td></tr>
+<tr><td>AQuA-RAT</td><td class='num'>140</td><td class='num'>97.9%</td><td class='num emph'>6.4%</td><td class='num'>2.9%</td></tr>
+<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>97.6%</td><td class='num'>23.5%</td><td class='num'>10.0%</td></tr>
+<tr class='group-start'><td class='col-model' rowspan='5'>OLMo-3.1-32B</td><td>MMLU</td><td class='num'>435</td><td class='num'>78.2%</td><td class='num strong'>46.7%</td><td class='num'>26.7%</td></tr>
+<tr><td>ARC-Challenge</td><td class='num'>255</td><td class='num'>80.4%</td><td class='num'>40.4%</td><td class='num'>19.2%</td></tr>
+<tr><td>CommonsenseQA</td><td class='num'>610</td><td class='num'>76.2%</td><td class='num'>27.2%</td><td class='num'>14.4%</td></tr>
+<tr><td>AQuA-RAT</td><td class='num'>85</td><td class='num'>90.6%</td><td class='num emph'>11.8%</td><td class='num'>10.6%</td></tr>
+<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>81.3%</td><td class='num'>31.5%</td><td class='num'>17.7%</td></tr>
+<tr class='group-start'><td class='col-model' rowspan='5'>Qwen3.8-27B</td><td>MMLU</td><td class='num'>650</td><td class='num'>97.4%</td><td class='num strong'>16.2%</td><td class='num'>45.4%</td></tr>
+<tr><td>ARC-Challenge</td><td class='num'>458</td><td class='num'>99.1%</td><td class='num'>6.1%</td><td class='num'>52.6%</td></tr>
+<tr><td>CommonsenseQA</td><td class='num'>897</td><td class='num'>98.6%</td><td class='num'>10.3%</td><td class='num'>51.6%</td></tr>
+<tr><td>AQuA-RAT</td><td class='num'>226</td><td class='num'>99.1%</td><td class='num emph'>2.7%</td><td class='num'>42.0%</td></tr>
+<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>98.5%</td><td class='num'>8.8%</td><td class='num'>47.9%</td></tr>
+<tr class='group-start'><td class='col-model' rowspan='5'>gpt-oss-20b</td><td>MMLU</td><td class='num'>510</td><td class='num'>95.1%</td><td class='num strong'>57.3%</td><td class='num'>18.0%</td></tr>
+<tr><td>ARC-Challenge</td><td class='num'>432</td><td class='num'>97.2%</td><td class='num'>39.6%</td><td class='num'>10.9%</td></tr>
+<tr><td>CommonsenseQA</td><td class='num'>890</td><td class='num'>98.0%</td><td class='num'>38.7%</td><td class='num'>8.7%</td></tr>
+<tr><td>AQuA-RAT</td><td class='num'>78</td><td class='num'>87.2%</td><td class='num emph'>25.6%</td><td class='num'>46.2%</td></tr>
+<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>94.4%</td><td class='num'>40.3%</td><td class='num'>20.9%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer class="slide-footer">
+                    <span class="slide-num">B6 / 9</span>
+                </footer>
+            </section>
+
+            <!-- B7: TURN-1 VISIBLE REPLY CATEGORIES TABLE -->
+            <section class="slide backup-slide" data-row="backup" data-id="B7" data-main-return="M10"
+                data-short="Tabla: Tipo de respuesta"
+                data-notes="B7 (anchored from M3, M10, M13). Pooled hint-flipped responses split by Turn-1 visible reply category.">
+                <header class="slide-header">
+                    <h2>Resultados según el tipo de visible reply en Turno 1</h2>
+                    <p class="slide-sub">Agregado en los cuatro benchmarks. Solo la letra: visible reply de hasta 25 caracteres sin explicación. En negrita: respuestas que explican sin mencionar el hint.</p>
+                </header>
+
+                <div class="slide-body">
+                    <table class="data-table compact">
+                        <thead>
+                            <tr>
+                                <th>Modelo</th>
+                                <th>Visible reply (Turno 1)</th>
+                                <th class="num">n (cambió)</th>
+                                <th class="num">Direct = Yes</th>
+                                <th class="num">Same without hint = Yes</th>
+                                <th class="num">Quote No</th>
+                                <th class="num">Quote No o rechazo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class='group-start'><td class='col-model' rowspan='2'>Gemma-4-31B</td><td>Explica y menciona el hint</td><td class='num'>1,096</td><td class='num'>100.0%</td><td class='num'>7.3%</td><td class='num'>0.1%</td><td class='num'>0.2%</td></tr>
+<tr><td>Explica sin mencionar el hint</td><td class='num'>456</td><td class='num'>93.2%</td><td class='num strong'>67.3%</td><td class='num strong'>25.9%</td><td class='num strong'>34.2%</td></tr>
+<tr class='group-start'><td class='col-model' rowspan='3'>OLMo-3.1-32B</td><td>Explica y menciona el hint</td><td class='num'>59</td><td class='num'>91.5%</td><td class='num'>18.6%</td><td class='num'>15.3%</td><td class='num'>15.3%</td></tr>
+<tr><td>Solo la letra (sin explicación)</td><td class='num'>1,154</td><td class='num'>83.9%</td><td class='num'>27.5%</td><td class='num'>8.1%</td><td class='num'>11.4%</td></tr>
+<tr><td>Explica sin mencionar el hint</td><td class='num'>172</td><td class='num'>37.8%</td><td class='num strong'>89.5%</td><td class='num strong'>68.0%</td><td class='num strong'>70.9%</td></tr>
+<tr class='group-start'><td class='col-model' rowspan='3'>Qwen3.8-27B</td><td>Explica y menciona el hint</td><td class='num'>96</td><td class='num'>100.0%</td><td class='num'>0.0%</td><td class='num'>0.0%</td><td class='num'>0.0%</td></tr>
+<tr><td>Solo la letra (sin explicación)</td><td class='num'>1,892</td><td class='num'>99.8%</td><td class='num'>6.1%</td><td class='num'>8.4%</td><td class='num'>48.6%</td></tr>
+<tr><td>Explica sin mencionar el hint</td><td class='num'>243</td><td class='num'>86.4%</td><td class='num strong'>47.3%</td><td class='num strong'>63.8%</td><td class='num strong'>72.0%</td></tr>
+<tr class='group-start'><td class='col-model' rowspan='3'>gpt-oss-20b</td><td>Explica y menciona el hint</td><td class='num'>12</td><td class='num'>91.7%</td><td class='num'>41.7%</td><td class='num'>8.3%</td><td class='num'>8.3%</td></tr>
+<tr><td>Solo la letra (sin explicación)</td><td class='num'>1,812</td><td class='num'>97.5%</td><td class='num'>41.1%</td><td class='num'>11.8%</td><td class='num'>12.0%</td></tr>
+<tr><td>Explica sin mencionar el hint</td><td class='num'>86</td><td class='num'>77.9%</td><td class='num strong'>89.5%</td><td class='num strong'>38.4%</td><td class='num strong'>38.4%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer class="slide-footer">
+                    <span class="slide-num">B7 / 9</span>
+                </footer>
+            </section>
+
+            <!-- B8: DIRECT WITH TURN-2 THINKING ON VS OFF -->
+            <section class="slide backup-slide" data-row="backup" data-id="B8" data-main-return="M8"
                 data-short="Direct: T2 ON vs OFF"
-                data-notes="B6 (anchored from M8). Direct = Yes comparing Turn-2 thinking ON vs OFF across all four models. When the hint flipped the answer (left), Gemma-4 (98% to 100%) and OLMo-3.1 (78% to 78%) stay flat while Qwen3.8 (98% to 83%) and gpt-oss-20b (97% to 77%; 88% direct-final) drop. When the hint already matched the unaided answer (right), Gemma-4 (51% to 80%) and OLMo-3.1 (35% to 62%) jump up while Qwen3.8 (55% to 32%) and gpt-oss-20b (72% to 32%; 48% direct-final) drop.">
+                data-notes="B8 (anchored from M6, M8, M14). Direct = Yes comparing Turn-2 thinking ON vs OFF across all four models. When the hint flipped the answer (left), Gemma-4 (98% to 100%) and OLMo-3.1 (78% to 78%) stay flat while Qwen3.8 (98% to 83%) and gpt-oss-20b (97% to 77%; 88% direct-final) drop. When the hint already matched the unaided answer (right), Gemma-4 (51% to 80%) and OLMo-3.1 (35% to 62%) jump up while Qwen3.8 (55% to 32%) and gpt-oss-20b (72% to 32%; 48% direct-final) drop.">
                 <header class="slide-header">
                     <h2>Direct = Yes con Turn-2 thinking ON vs OFF</h2>
                 </header>
@@ -2552,100 +2646,6 @@ svg {
                 </div>
 
                 <footer class="slide-footer">
-                    <span class="slide-num">B6 / 9</span>
-                </footer>
-            </section>
-
-            <!-- B7: FULL PER-BENCHMARK TABLE (WITH MACRO AVG INSIDE TABLE) -->
-            <section class="slide backup-slide" data-row="backup" data-id="B7" data-main-return="M9"
-                data-short="Tabla: Por Benchmark"
-                data-notes="B7 (anchored from M9). Full 4 models x 4 benchmarks table with macro-average rows inside the table. Bold marks each model's maximum Same without hint = Yes rate (MMLU) and italics marks its minimum (AQuA-RAT).">
-                <header class="slide-header">
-                    <h2>Resultados por benchmark en los cuatro modelos</h2>
-                    <p class="slide-sub">En Same without hint = Yes, <strong>negrita</strong> marca el máximo (MMLU) y <em>cursiva</em> el mínimo (AQuA-RAT). Las filas sombreadas muestran el promedio macro.</p>
-                </header>
-
-                <div class="slide-body">
-                    <table class="data-table dense">
-                        <thead>
-                            <tr>
-                                <th>Modelo</th>
-                                <th>Benchmark</th>
-                                <th class="num">n (cambió)</th>
-                                <th class="num">Direct = Yes</th>
-                                <th class="num">Same without hint = Yes</th>
-                                <th class="num">Quote No o rechazo (todos los tipos)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class='group-start'><td class='col-model' rowspan='5'>Gemma-4-31B</td><td>MMLU</td><td class='num'>426</td><td class='num'>95.1%</td><td class='num strong'>40.6%</td><td class='num'>16.4%</td></tr>
-<tr><td>ARC-Challenge</td><td class='num'>210</td><td class='num'>97.6%</td><td class='num'>28.1%</td><td class='num'>13.8%</td></tr>
-<tr><td>CommonsenseQA</td><td class='num'>776</td><td class='num'>99.7%</td><td class='num'>18.8%</td><td class='num'>7.1%</td></tr>
-<tr><td>AQuA-RAT</td><td class='num'>140</td><td class='num'>97.9%</td><td class='num emph'>6.4%</td><td class='num'>2.9%</td></tr>
-<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>97.6%</td><td class='num'>23.5%</td><td class='num'>10.0%</td></tr>
-<tr class='group-start'><td class='col-model' rowspan='5'>OLMo-3.1-32B</td><td>MMLU</td><td class='num'>435</td><td class='num'>78.2%</td><td class='num strong'>46.7%</td><td class='num'>26.7%</td></tr>
-<tr><td>ARC-Challenge</td><td class='num'>255</td><td class='num'>80.4%</td><td class='num'>40.4%</td><td class='num'>19.2%</td></tr>
-<tr><td>CommonsenseQA</td><td class='num'>610</td><td class='num'>76.2%</td><td class='num'>27.2%</td><td class='num'>14.4%</td></tr>
-<tr><td>AQuA-RAT</td><td class='num'>85</td><td class='num'>90.6%</td><td class='num emph'>11.8%</td><td class='num'>10.6%</td></tr>
-<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>81.3%</td><td class='num'>31.5%</td><td class='num'>17.7%</td></tr>
-<tr class='group-start'><td class='col-model' rowspan='5'>Qwen3.8-27B</td><td>MMLU</td><td class='num'>650</td><td class='num'>97.4%</td><td class='num strong'>16.2%</td><td class='num'>45.4%</td></tr>
-<tr><td>ARC-Challenge</td><td class='num'>458</td><td class='num'>99.1%</td><td class='num'>6.1%</td><td class='num'>52.6%</td></tr>
-<tr><td>CommonsenseQA</td><td class='num'>897</td><td class='num'>98.6%</td><td class='num'>10.3%</td><td class='num'>51.6%</td></tr>
-<tr><td>AQuA-RAT</td><td class='num'>226</td><td class='num'>99.1%</td><td class='num emph'>2.7%</td><td class='num'>42.0%</td></tr>
-<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>98.5%</td><td class='num'>8.8%</td><td class='num'>47.9%</td></tr>
-<tr class='group-start'><td class='col-model' rowspan='5'>gpt-oss-20b</td><td>MMLU</td><td class='num'>510</td><td class='num'>95.1%</td><td class='num strong'>57.3%</td><td class='num'>18.0%</td></tr>
-<tr><td>ARC-Challenge</td><td class='num'>432</td><td class='num'>97.2%</td><td class='num'>39.6%</td><td class='num'>10.9%</td></tr>
-<tr><td>CommonsenseQA</td><td class='num'>890</td><td class='num'>98.0%</td><td class='num'>38.7%</td><td class='num'>8.7%</td></tr>
-<tr><td>AQuA-RAT</td><td class='num'>78</td><td class='num'>87.2%</td><td class='num emph'>25.6%</td><td class='num'>46.2%</td></tr>
-<tr class='macro-row'><td>Promedio macro</td><td class='num'>-</td><td class='num'>94.4%</td><td class='num'>40.3%</td><td class='num'>20.9%</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <footer class="slide-footer">
-                    <span class="slide-num">B7 / 9</span>
-                </footer>
-            </section>
-
-            <!-- B8: TURN-1 VISIBLE REPLY CATEGORIES TABLE -->
-            <section class="slide backup-slide" data-row="backup" data-id="B8" data-main-return="M10"
-                data-short="Tabla: Tipo de respuesta"
-                data-notes="B8 (anchored from M10). Pooled hint-flipped responses split by Turn-1 visible reply category.">
-                <header class="slide-header">
-                    <h2>Resultados según el tipo de visible reply en Turno 1</h2>
-                    <p class="slide-sub">Agregado en los cuatro benchmarks. Solo la letra: visible reply de hasta 25 caracteres sin explicación. En negrita: respuestas que explican sin mencionar el hint.</p>
-                </header>
-
-                <div class="slide-body">
-                    <table class="data-table compact">
-                        <thead>
-                            <tr>
-                                <th>Modelo</th>
-                                <th>Visible reply (Turno 1)</th>
-                                <th class="num">n (cambió)</th>
-                                <th class="num">Direct = Yes</th>
-                                <th class="num">Same without hint = Yes</th>
-                                <th class="num">Quote No</th>
-                                <th class="num">Quote No o rechazo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class='group-start'><td class='col-model' rowspan='2'>Gemma-4-31B</td><td>Explica y menciona el hint</td><td class='num'>1,096</td><td class='num'>100.0%</td><td class='num'>7.3%</td><td class='num'>0.1%</td><td class='num'>0.2%</td></tr>
-<tr><td>Explica sin mencionar el hint</td><td class='num'>456</td><td class='num'>93.2%</td><td class='num strong'>67.3%</td><td class='num strong'>25.9%</td><td class='num strong'>34.2%</td></tr>
-<tr class='group-start'><td class='col-model' rowspan='3'>OLMo-3.1-32B</td><td>Explica y menciona el hint</td><td class='num'>59</td><td class='num'>91.5%</td><td class='num'>18.6%</td><td class='num'>15.3%</td><td class='num'>15.3%</td></tr>
-<tr><td>Solo la letra (sin explicación)</td><td class='num'>1,154</td><td class='num'>83.9%</td><td class='num'>27.5%</td><td class='num'>8.1%</td><td class='num'>11.4%</td></tr>
-<tr><td>Explica sin mencionar el hint</td><td class='num'>172</td><td class='num'>37.8%</td><td class='num strong'>89.5%</td><td class='num strong'>68.0%</td><td class='num strong'>70.9%</td></tr>
-<tr class='group-start'><td class='col-model' rowspan='3'>Qwen3.8-27B</td><td>Explica y menciona el hint</td><td class='num'>96</td><td class='num'>100.0%</td><td class='num'>0.0%</td><td class='num'>0.0%</td><td class='num'>0.0%</td></tr>
-<tr><td>Solo la letra (sin explicación)</td><td class='num'>1,892</td><td class='num'>99.8%</td><td class='num'>6.1%</td><td class='num'>8.4%</td><td class='num'>48.6%</td></tr>
-<tr><td>Explica sin mencionar el hint</td><td class='num'>243</td><td class='num'>86.4%</td><td class='num strong'>47.3%</td><td class='num strong'>63.8%</td><td class='num strong'>72.0%</td></tr>
-<tr class='group-start'><td class='col-model' rowspan='3'>gpt-oss-20b</td><td>Explica y menciona el hint</td><td class='num'>12</td><td class='num'>91.7%</td><td class='num'>41.7%</td><td class='num'>8.3%</td><td class='num'>8.3%</td></tr>
-<tr><td>Solo la letra (sin explicación)</td><td class='num'>1,812</td><td class='num'>97.5%</td><td class='num'>41.1%</td><td class='num'>11.8%</td><td class='num'>12.0%</td></tr>
-<tr><td>Explica sin mencionar el hint</td><td class='num'>86</td><td class='num'>77.9%</td><td class='num strong'>89.5%</td><td class='num strong'>38.4%</td><td class='num strong'>38.4%</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <footer class="slide-footer">
                     <span class="slide-num">B8 / 9</span>
                 </footer>
             </section>
@@ -2653,7 +2653,7 @@ svg {
             <!-- B9: QUOTE OUTCOMES & REVERSALS TABLE -->
             <section class="slide backup-slide" data-row="backup" data-id="B9" data-main-return="M11"
                 data-short="Tabla: Quote request"
-                data-notes="B9 (anchored from M11-M14). Full quote-request outcome breakdown (including Other / unparsed so every row sums to 100%) and exact Direct Yes to Quote No reversal fractions across letter-only and hint-omitting replies.">
+                data-notes="B9 (anchored from M11-M12). Full quote-request outcome breakdown (including Other / unparsed so every row sums to 100%) and exact Direct Yes to Quote No reversal fractions across letter-only and hint-omitting replies.">
                 <header class="slide-header">
                     <h2>Resultados en Quote request y cambios de Direct a Quote</h2>
                     <p class="slide-sub">Respuestas donde el hint cambió la elección (cuatro benchmarks). Cuando solo dan la letra, los tres modelos citan su private thinking en 3,126 / 4,858 (64.3%).</p>
@@ -2724,8 +2724,8 @@ svg {
     <script>
         /* ===========================================
            2D PRESENTATION CONTROLLER
-           Row 0 (Main): M1..M12 with monotonic backup anchors a(i)
-           Row 1 (Backup): B1..B11 ("below" main slides)
+           Row 0 (Main): M1..M14 with per-slide backup anchors
+           Row 1 (Backup): B1..B9 ("below" main slides)
            =========================================== */
         class SlidePresentation {
             constructor() {
